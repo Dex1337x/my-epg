@@ -32,16 +32,32 @@ OUT_FILE = "epg.xml.gz"
 EPGSHARE = "https://epgshare01.online/epgshare01/epg_ripper_{}.xml.gz"
 # (country, url) - checked in this order; the first guide that has a channel wins
 SUPPLEMENTS = [
+    ("ie", EPGSHARE.format("IE1")),
     ("uk", "https://raw.githubusercontent.com/dp247/Freeview-EPG/master/epg.xml"),
     ("uk", EPGSHARE.format("UK1")),
-    ("ie", EPGSHARE.format("IE1")),
     ("pl", EPGSHARE.format("PL1")),
+    ("pl", "https://epg.ovh/pltv.xml"),
     ("au", "https://i.mjh.nz/au/Sydney/epg.xml"),
     ("au", EPGSHARE.format("AU1")),
     ("nz", "https://i.mjh.nz/nz/epg.xml"),
     ("nz", EPGSHARE.format("NZ1")),
     ("us", EPGSHARE.format("US2")),
+    ("us", EPGSHARE.format("US_SPORTS1")),
+    ("us", EPGSHARE.format("US_LOCALS1")),       # local stations, matched by call sign
+    ("us", EPGSHARE.format("FANDUEL1")),
+    ("any", EPGSHARE.format("RAKUTEN1")),         # free channels in several countries
 ]
+# Channels still without listings get placeholder blocks showing the channel name
+# (event channels with a title and time in their name get that event).
+PLACEHOLDERS = os.environ.get("PLACEHOLDERS", "1") != "0"
+BLOCK_HOURS = 3
+# a guide for one country may also fill its neighbour's channels
+NEIGHBOURS = {"uk": {"uk", "ie"}, "ie": {"ie", "uk"}, "au": {"au", "nz"}, "nz": {"nz", "au"}}
+# your provider's name -> how public guides call the same channel
+ALIASES = {"rtejr": ["rtekidsjr", "rtejunior"], "rtenews": ["rtenewsnow"],
+           "tv3ir": ["virginmedia1"], "tv3": ["virginmedia1"], "3e": ["virginmedia2"],
+           "utvireland": ["utv"], "rte": ["rte1"], "rtenewsnow": ["rtenews"],
+           "virginmedia1": ["tv3"], "cula4": ["cula4"], "oireachtas": ["oireachtastv"]}
 DAYS_AHEAD = 4          # how much of the public guides to copy
 UA = os.environ.get("IPTV_UA", "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36")
 
@@ -104,17 +120,57 @@ COUNTRY_OF = {"uk": "uk", "gb": "uk", "ie": "ie", "irl": "ie", "pl": "pl", "au":
               "aus": "au", "nz": "nz", "us": "us", "usa": "us"}
 
 
+REGIONS = {"lon", "london", "scot", "scotland", "wal", "wales", "ni", "hd", "uhd", "sd",
+           "fhd", "east", "west", "eng", "england", "us", "uk", "ie"}
+SPELLINGS = [  # (pattern, replacement) on the squashed name, so both sides spell alike
+    (r"sports", "sport"), (r"skysp(?:ort)?", "skysport"), (r"mainev(?:ent)?s?", "mainevent"),
+    (r"fball", "football"), (r"premierleague", "pl"), (r"skymovies", "skycinema"),
+    (r"^uand", ""), (r"^u(?=(dave|gold|alibi|drama|yesterday|eden|w)$)", ""),
+]
+CALLSIGN = re.compile(r"(?:\(|\b)([KW][A-Z]{2,3})(?:-?(?:DT|TV|LD|CD)(\d?))?(?:\)|\s+TV\b|\s*$|-|\.)")
+
+
 def key(name):
-    """'UK: BBC One FHD' and 'BBC One HD' -> 'bbc1'"""
+    """'UK: Sky Sport Main Event FHD' and 'SkySpMainEvHD' -> 'skysportmainevent'"""
     s = PREFIX.sub("", name or "")
     s = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", s)
     s = QUALITY.sub(" ", s).lower().replace("&", " and ").replace("+", " plus ")
     s = s.translate(str.maketrans("ąćęłńóśźżéáíú", "acelnoszzeaiu"))
-    toks = re.findall(r"[a-z0-9]+", s)
-    toks = [NUMS.get(t, t) for t in toks]
+    toks = [NUMS.get(t, t) for t in re.findall(r"[a-z0-9]+", s)]
+    if len(toks) > 1:
+        toks = [t for t in toks if t not in REGIONS] or toks
     if toks and toks[-1] in ("tv", "channel"):
         toks = toks[:-1]
-    return "".join(toks)
+    k = "".join(toks)
+    k = re.sub(r"(hd|uhd|fhd)$", "", k) if len(k) > 5 else k     # 'skypremierehd'
+    for pat, rep in SPELLINGS:
+        k = re.sub(pat, rep, k)
+    return k
+
+
+def callsign(name):
+    """US local stations: 'CBS Boston WBZ TV' / 'WBZ-DT' -> 'cs:wbz'; 'CW 13 (KYUR-DT2)' -> 'cs:kyur-2'"""
+    for m in CALLSIGN.finditer(name or ""):
+        cs, sub = m.group(1), m.group(2)
+        if cs in ("WEST", "WACO", "KIDS", "WILD", "WORLD"):
+            continue
+        return f"cs:{cs.lower()}" + (f"-{sub}" if sub and sub != "1" else "")
+    return None
+
+
+def keys_of(name):
+    k = key(name)
+    out = {k, *ALIASES.get(k, [])} if k else set()
+    cs = callsign(name)
+    if cs and country_of(name) in ("us", None):
+        out.add(cs)
+    return out
+
+
+def id_name(cid):
+    """'RTE.One.HD.ie' -> 'RTE One HD' (public guides often put the name in the ID)"""
+    s = re.sub(r"\.[a-z]{2,3}$", "", cid or "")
+    return re.sub(r"[._]+", " ", s.replace("&amp;", "&"))
 
 
 def country_of(name):
@@ -143,7 +199,7 @@ def fetch_guide(url):
         with urllib.request.urlopen(req, timeout=300) as r:
             raw = r.read()
     if raw[:2] == b"\x1f\x8b":
-        raw = gzip.decompress(raw)
+        return gzip.GzipFile(fileobj=io.BytesIO(raw))
     return io.BytesIO(raw)
 
 
@@ -153,13 +209,14 @@ def fill_from_public(missing, progs):
     want = {}                                        # (country, key) -> [our ids]
     for cid, names in missing.items():
         for n in names:
-            k = key(n)
-            if len(k) >= 2:
-                want.setdefault((country_of(n), k), set()).add(cid)
+            for k in keys_of(n):
+                if len(k) >= 2:
+                    want.setdefault((country_of(n), k), set()).add(cid)
     filled, now = set(), datetime.now(timezone.utc)
     for country, url in SUPPLEMENTS:
-        todo = {k: ids - filled for k, ids in want.items()
-                if k[0] in (country, None) and ids - filled}
+        ok = ({c for c, _ in want} if country == "any"
+              else NEIGHBOURS.get(country, {country}) | {None})
+        todo = {k: ids - filled for k, ids in want.items() if k[0] in ok and ids - filled}
         if not todo:
             continue
         by_key = {}
@@ -174,8 +231,13 @@ def fill_from_public(missing, progs):
         mapping, copied, got = {}, 0, set()
         for _, el in ET.iterparse(src, events=("end",)):
             if el.tag == "channel":
-                for d in el.findall("display-name"):
-                    ids = by_key.get(key(d.text))
+                labels = [d.text for d in el.findall("display-name") if d.text]
+                labels.append(id_name(el.get("id")))
+                ks = {key(lab) for lab in labels}
+                if country in ("us", "any"):
+                    ks |= {callsign(lab) for lab in labels + [el.get("id", "")]} - {None}
+                for k in ks:
+                    ids = by_key.get(k)
                     if ids:
                         mapping.setdefault(el.get("id"), set()).update(ids)
                 el.clear()
@@ -193,6 +255,51 @@ def fill_from_public(missing, progs):
         print(f"  {url.rsplit('/', 1)[-1]}: listings for {len(got)} more channels "
               f"({copied} programmes, {time.time() - t0:.0f}s)")
     return filled
+
+
+EVENT = re.compile(r"\|\s*(?P<title>.+?)\s*\((?P<when>\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?::\d{2})?\)")
+
+
+def clean_title(name):
+    ev = EVENT.search(name)
+    if ev:
+        return f"{ev.group('title')} (starts {ev.group('when')[11:]} UTC, {ev.group('when')[5:10]})"
+    t = re.sub(r"^\s*PRIME\s+US\s*\d*\s*\|", "", name, flags=re.I)
+    t = PREFIX.sub("", t)
+    t = re.sub(r"\[[^\]]*\]|\((?:Live During Events Only|FHD|HD)\)", " ", t, flags=re.I)
+    t = re.sub(r"\b(FHD|UHD|HD|SD|4K|P50|RAW)\b", " ", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" |:-") or name
+
+
+def placeholders(missing, progs):
+    """Blocks showing the channel name, so the guide never says 'No information'."""
+    now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    start0 = now - timedelta(hours=now.hour % BLOCK_HOURS) - timedelta(hours=12)
+    end = now + timedelta(days=DAYS_AHEAD)
+    fmt = lambda d: d.strftime("%Y%m%d%H%M%S +0000")
+    n = 0
+    for cid, names in missing.items():
+        name = names[0] if names else cid
+        ev = next((EVENT.search(x) for x in names if EVENT.search(x)), None)
+        blocks = []
+        if ev:                                       # "PRIME US 12| Chelsea vs Liverpool (2026-12-05 11:58:00)"
+            try:
+                st = datetime.strptime(ev.group("when"), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+                blocks.append((st, st + timedelta(hours=3), ev.group("title"), "Live event"))
+            except ValueError:
+                ev = None
+        t = start0
+        title = clean_title(name)
+        while t < end:
+            t2 = t + timedelta(hours=BLOCK_HOURS)
+            if not any(b[0] < t2 and b[1] > t for b in blocks):
+                blocks.append((t, t2, title, "No guide listings for this channel."))
+            t = t2
+        for st, sp, ti, de in sorted(blocks):
+            progs.write(f'  <programme start="{fmt(st)}" stop="{fmt(sp)}" channel="{esc(cid)}">'
+                        f'<title>{esc(ti)}</title><desc>{esc(de)}</desc></programme>\n')
+            n += 1
+    return n
 
 
 def esc(s):
@@ -246,12 +353,19 @@ def main():
     for cid, names, _ in entries:                  # logo names = your app's channel names
         if cid in all_names:
             all_names[cid].extend(names)
+    covered = lambda done: {n for c in done for n in all_names.get(c, [])}
+    have = covered(has_listings)
     missing = {cid: list(dict.fromkeys(n)) for cid, n in all_names.items()
-               if cid not in has_listings}
+               if cid not in has_listings and cid not in have}
     print(f"Channels without provider listings: {len(missing)} - filling from public guides:")
     filled = fill_from_public(missing, progs)
     print(f"Filled {len(filled)} of them; {len(missing) - len(filled)} still without listings "
           "(mostly event/PPV channels).")
+    if PLACEHOLDERS:
+        have = covered(has_listings | filled)
+        rest = {c: n for c, n in missing.items() if c not in filled and c not in have}
+        print(f"Placeholder listings added for {len(rest)} channels "
+              f"({placeholders(rest, progs)} blocks).")
     progs.seek(0)
     while True:
         chunk = progs.read(1 << 20)
