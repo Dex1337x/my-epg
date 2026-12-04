@@ -3,7 +3,9 @@ name: Build TV guide
 on:
   schedule:
     - cron: "17 */4 * * *"   # every 4 hours (00:17, 04:17, 08:17 ... UTC)
-  workflow_dispatch:        # "Run workflow" button for a manual run
+  workflow_dispatch:          # "Run workflow" button for a manual run
+  push:                       # also runs whenever you upload new files to main
+    branches: [main]
 
 permissions:
   contents: write
@@ -12,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build guide (provider listings + logos)
         env:
