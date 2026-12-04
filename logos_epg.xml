@@ -46,6 +46,7 @@
   </channel>
   <channel id="Ale kino+ HD.pl">
     <display-name>PL: ALE KINO</display-name>
+    <display-name>PL: ALE KINO FHD</display-name>
     <icon src="https://placehold.co/400x225/1c1c1e/ffffff/png?text=ALE+KINO"/>
   </channel>
   <channel id="PL: ALE KINO">
@@ -166,6 +167,7 @@
   </channel>
   <channel id="CANAL+ 1 HD.pl">
     <display-name>PL: Canal+ UHD 4K</display-name>
+    <display-name>PL: Canal +1 FHD</display-name>
     <icon src="https://jaruba.github.io/channel-logos/export/transparent-color/n7BRwMvmF2xaSAH8PfJzacrhOU8.png"/>
   </channel>
   <channel id="PL: Canal+ UHD 4K">
@@ -178,6 +180,7 @@
   </channel>
   <channel id="CANAL+ PREMIUM HD.pl">
     <display-name>PL: Canal+ Premium FHD</display-name>
+    <display-name>PL: Canal+ Premium HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-premium-pl.png"/>
   </channel>
   <channel id="PL: Canal+ Premium FHD">
@@ -250,6 +253,7 @@
   </channel>
   <channel id="CANAL+ Sport HD.pl">
     <display-name>PL: Canal+ Sport FHD</display-name>
+    <display-name>PL: Canal+ Sport HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-sport-pl.png"/>
   </channel>
   <channel id="PL: Canal+ Sport FHD">
@@ -270,6 +274,7 @@
   </channel>
   <channel id="CANAL+ Sport 2 HD.pl">
     <display-name>PL: Canal+ Sport 2 FHD</display-name>
+    <display-name>PL: Canal+ Sport 2 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-sport-2-pl.png"/>
   </channel>
   <channel id="PL: Canal+ Sport 2 FHD">
@@ -290,6 +295,7 @@
   </channel>
   <channel id="CANAL+ Sport 3 HD.pl">
     <display-name>PL: Canal+ Sport 3 FHD</display-name>
+    <display-name>PL: Canal+ Sport 3 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-sport-3-pl.png"/>
   </channel>
   <channel id="PL: Canal+ Sport 3 FHD">
@@ -302,6 +308,8 @@
   </channel>
   <channel id="CANAL+ Sport 4 HD.pl">
     <display-name>PL: Canal+ Sport 4 FHD</display-name>
+    <display-name>PL: Canal+ Sport 4 HD</display-name>
+    <display-name>PL: Canal+ Sport 6 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-sport-4-pl.png"/>
   </channel>
   <channel id="PL: Canal+ Sport 4 FHD">
@@ -314,6 +322,7 @@
   </channel>
   <channel id="CANAL+ Sport 5 HD.pl">
     <display-name>PL: Canal+ Sport 5 FHD</display-name>
+    <display-name>PL: Canal+ Sport 5 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/canal-plus-sport-5-pl.png"/>
   </channel>
   <channel id="PL: Canal+ Sport 5 FHD">
@@ -622,6 +631,7 @@
   </channel>
   <channel id="Eurosport 2 HD.pl">
     <display-name>PL: EUROSPORT 2 FHD</display-name>
+    <display-name>PL: EUROSPORT 3 FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/eurosport-2-es.png"/>
   </channel>
   <channel id="PL: EUROSPORT 2 FHD">
@@ -794,6 +804,7 @@
   </channel>
   <channel id="HBO HD.pl">
     <display-name>PL: HBO FHD</display-name>
+    <display-name>PL: HBO HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/hbo-pl.png"/>
   </channel>
   <channel id="PL: HBO FHD">
@@ -806,6 +817,7 @@
   </channel>
   <channel id="HBO2 HD.pl">
     <display-name>PL: HBO 2 FHD</display-name>
+    <display-name>PL: HBO 2 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/hbo2-pl.png"/>
   </channel>
   <channel id="PL: HBO 2 FHD">
@@ -890,6 +902,7 @@
   </channel>
   <channel id="kuchniaplus.pl">
     <display-name>PL: Kuchnia FHD</display-name>
+    <display-name>PL: KUCHNIA HD</display-name>
     <icon src="https://placehold.co/400x225/1c1c1e/ffffff/png?text=Kuchnia"/>
   </channel>
   <channel id="PL: Kuchnia FHD">
@@ -1074,6 +1087,7 @@
   </channel>
   <channel id="Planete+ HD.pl">
     <display-name>PL: Planete  HD</display-name>
+    <display-name>PL: PLANETE HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/planete-plus-pl.png"/>
   </channel>
   <channel id="PL: Planete  HD">
@@ -1094,6 +1108,9 @@
   </channel>
   <channel id="Polsat HD.pl">
     <display-name>PL: Polsat FHD</display-name>
+    <display-name>PL: Polsat HD</display-name>
+    <display-name>PL: Polsat 1 FHD</display-name>
+    <display-name>PL: Polsat 1 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-pl.png"/>
   </channel>
   <channel id="PL: Polsat FHD">
@@ -1130,6 +1147,7 @@
   </channel>
   <channel id="Polsat Café HD.pl">
     <display-name>PL: Polsat Cafe FHD</display-name>
+    <display-name>PL: Polsat Cafe HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-cafe-pl.png"/>
   </channel>
   <channel id="PL: Polsat Cafe FHD">
@@ -1150,6 +1168,7 @@
   </channel>
   <channel id="Polsat Film HD.pl">
     <display-name>PL: Polsat Film FHD</display-name>
+    <display-name>PL: Polsat Film</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-film-pl.png"/>
   </channel>
   <channel id="PL: Polsat Film FHD">
@@ -1202,6 +1221,7 @@
   </channel>
   <channel id="Polsat Play HD.pl">
     <display-name>PL: Polsat Play FHD</display-name>
+    <display-name>PL: Polsat Play</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-play-pl.png"/>
   </channel>
   <channel id="PL: Polsat Play FHD">
@@ -1230,6 +1250,7 @@
   </channel>
   <channel id="Polsat Sport HD.pl">
     <display-name>PL: Polsat Sport 1 FHD</display-name>
+    <display-name>PL: Polsat Sport 1 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-sport-1-pl.png"/>
   </channel>
   <channel id="PL: Polsat Sport 1 FHD">
@@ -1242,6 +1263,7 @@
   </channel>
   <channel id="Polsat Sport Extra HD.pl">
     <display-name>PL: Polsat Sport 2 FHD</display-name>
+    <display-name>PL: Polsat Sport 2 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-sport-2-pl.png"/>
   </channel>
   <channel id="PL: Polsat Sport 2 FHD">
@@ -1270,6 +1292,7 @@
   </channel>
   <channel id="Polsat Sport Premium 1.pl">
     <display-name>PL: Polsat Sport Premium 1 FHD</display-name>
+    <display-name>PL: Polsat Sport Premium 1 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/polsat-sport-premium-1-pl.png"/>
   </channel>
   <channel id="PL: Polsat Sport Premium 1 FHD">
@@ -1562,6 +1585,7 @@
   </channel>
   <channel id="TVN HD.pl">
     <display-name>PL: TVN FHD</display-name>
+    <display-name>PL: TVN</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/tvn-pl.png"/>
   </channel>
   <channel id="PL: TVN FHD">
@@ -1642,6 +1666,7 @@
   </channel>
   <channel id="TVP 1.pl">
     <display-name>PL: TVP</display-name>
+    <display-name>PL: TVP1</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/poland/tvp-4k-pl.png"/>
   </channel>
   <channel id="PL: TVP">
@@ -3150,6 +3175,10 @@
   </channel>
   <channel id="SkySpMainEvHD.uk">
     <display-name>UK: Sky Sport Main Event UHD 4K</display-name>
+    <display-name>UK: Sky Sport Main Event FHD P50</display-name>
+    <display-name>UK: Sky Sport Main Event P50</display-name>
+    <display-name>UK: Sky Sport Main Events HD</display-name>
+    <display-name>UK: Sky Sport Main Events</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-main-event-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Main Event UHD 4K">
@@ -3162,6 +3191,7 @@
   </channel>
   <channel id="SkySportsF1HD.uk">
     <display-name>UK: Sky Sport F1 UHD 4K</display-name>
+    <display-name>UK: Sky Sport F1 FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-f1-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport F1 UHD 4K">
@@ -3174,6 +3204,10 @@
   </channel>
   <channel id="SkySp F1 HD.uk">
     <display-name>UK: Sky Sport 1 UHD 4K</display-name>
+    <display-name>UK: Sky Sport F1 FHD P50</display-name>
+    <display-name>UK: Sky Sport F1 P50</display-name>
+    <display-name>UK: Sky Sport F1 HD</display-name>
+    <display-name>UK: Sky Sport F1</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-f1-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport 1 UHD 4K">
@@ -3194,6 +3228,8 @@
   </channel>
   <channel id="TNTSports1.uk">
     <display-name>UK: TNT Sport Ultimate 4K</display-name>
+    <display-name>UK: TNT Sport Ultimate 4K (B)</display-name>
+    <display-name>UK: TNT Sport ESPN HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-ultimate-uk.png"/>
   </channel>
   <channel id="UK: TNT Sport Ultimate 4K">
@@ -3250,6 +3286,7 @@
   </channel>
   <channel id="Travelxp.uk">
     <display-name>UK: TravelXP UHD [Multi Language]</display-name>
+    <display-name>UK: Travel XP</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/india/travelxp-in.png"/>
   </channel>
   <channel id="UK: TravelXP UHD [Multi Language]">
@@ -3258,6 +3295,8 @@
   </channel>
   <channel id="BBCOne.uk">
     <display-name>UK: BBC One UHD</display-name>
+    <display-name>UK: BBC One FHD</display-name>
+    <display-name>UK: BBC One</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-one-uk.png"/>
   </channel>
   <channel id="UK: BBC One UHD">
@@ -3274,6 +3313,7 @@
   </channel>
   <channel id="BBC Two HD.uk">
     <display-name>UK: BBC Two FHD</display-name>
+    <display-name>UK: BBC 2</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-two-uk.png"/>
   </channel>
   <channel id="UK: BBC Two FHD">
@@ -3290,6 +3330,7 @@
   </channel>
   <channel id="BBC Four HD.uk">
     <display-name>UK: BBC Four FHD</display-name>
+    <display-name>UK: BBC 4</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-four-uk.png"/>
   </channel>
   <channel id="UK: BBC Four FHD">
@@ -3298,6 +3339,7 @@
   </channel>
   <channel id="ITV1 HD.uk">
     <display-name>UK: ITV FHD</display-name>
+    <display-name>UK: ITV 1</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-uk.png"/>
   </channel>
   <channel id="UK: ITV FHD">
@@ -3306,6 +3348,7 @@
   </channel>
   <channel id="ITV2 HD.uk">
     <display-name>UK: ITV 2 FHD</display-name>
+    <display-name>UK: ITV 2</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-2-uk.png"/>
   </channel>
   <channel id="UK: ITV 2 FHD">
@@ -3322,6 +3365,7 @@
   </channel>
   <channel id="ITV4 HD.uk">
     <display-name>UK: ITV 4 FHD</display-name>
+    <display-name>UK: ITV 4</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-4-uk.png"/>
   </channel>
   <channel id="UK: ITV 4 FHD">
@@ -3330,6 +3374,7 @@
   </channel>
   <channel id="Channel 4 HD.uk">
     <display-name>UK: Channel 4 FHD</display-name>
+    <display-name>UK: Channel 4 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/channel-4-uk.png"/>
   </channel>
   <channel id="UK: Channel 4 FHD">
@@ -3338,6 +3383,8 @@
   </channel>
   <channel id="Channel 5 HD.uk">
     <display-name>UK: Channel 5 FHD</display-name>
+    <display-name>UK: Channel 5  1</display-name>
+    <display-name>UK: Channel 5 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/channel-5-uk.png"/>
   </channel>
   <channel id="UK: Channel 5 FHD">
@@ -3354,6 +3401,10 @@
   </channel>
   <channel id="Sky Action HD.uk">
     <display-name>UK: Sky Cinema Action HD</display-name>
+    <display-name>UK: Sky Sport Action FHD P50</display-name>
+    <display-name>UK: Sky Sport Action P50</display-name>
+    <display-name>UK: Sky Sport Action HD</display-name>
+    <display-name>UK: Sky Movies Action &amp; Adv</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-action-uk.png"/>
   </channel>
   <channel id="UK: Sky Cinema Action HD">
@@ -3418,6 +3469,7 @@
   </channel>
   <channel id="SkyPremiereHD.uk">
     <display-name>UK: Sky Cinema Premiere HD</display-name>
+    <display-name>UK: Sky Movies Premiere</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-premiere-uk.png"/>
   </channel>
   <channel id="UK: Sky Cinema Premiere HD">
@@ -3442,6 +3494,7 @@
   </channel>
   <channel id="Sky Thriller HD.uk">
     <display-name>UK: Sky Cinema Thriller HD</display-name>
+    <display-name>UK: Sky Movies Thriller</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-cinema-thriller-uk.png"/>
   </channel>
   <channel id="UK: Sky Cinema Thriller HD">
@@ -3514,6 +3567,8 @@
   </channel>
   <channel id="TNT Sports 1.uk">
     <display-name>UK: TNT Sports 1 FHD</display-name>
+    <display-name>UK: TNT Sports 1 HD</display-name>
+    <display-name>UK: TNT Sport 1</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-1-uk.png"/>
   </channel>
   <channel id="UK: TNT Sports 1 FHD">
@@ -3530,6 +3585,8 @@
   </channel>
   <channel id="TNT Sports 2.uk">
     <display-name>UK: TNT Sports 2 FHD</display-name>
+    <display-name>UK: TNT Sports 2 HD</display-name>
+    <display-name>UK: TNT Sport 2</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-2-uk.png"/>
   </channel>
   <channel id="UK: TNT Sports 2 FHD">
@@ -3546,6 +3603,7 @@
   </channel>
   <channel id="TNT Sports 3.uk">
     <display-name>UK: TNT Sports 3 FHD</display-name>
+    <display-name>UK: TNT Sports 3 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-3-uk.png"/>
   </channel>
   <channel id="UK: TNT Sports 3 FHD">
@@ -3566,6 +3624,7 @@
   </channel>
   <channel id="TNT Sports 4.uk">
     <display-name>UK: TNT Sports 4 FHD</display-name>
+    <display-name>UK: TNT Sports 4 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/tnt-sports-4-uk.png"/>
   </channel>
   <channel id="UK: TNT Sports 4 FHD">
@@ -3614,6 +3673,7 @@
   </channel>
   <channel id="Eurosport 1 HD.uk">
     <display-name>UK: Eurosport 1 FHD</display-name>
+    <display-name>UK: EuroSport 1 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/eurosport-1-uk.png"/>
   </channel>
   <channel id="UK: Eurosport 1 FHD">
@@ -3622,6 +3682,7 @@
   </channel>
   <channel id="Eurosport 2 HD.uk">
     <display-name>UK: Eurosport 2 FHD</display-name>
+    <display-name>UK: EuroSport 2</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/eurosport-2-uk.png"/>
   </channel>
   <channel id="UK: Eurosport 2 FHD">
@@ -3630,6 +3691,8 @@
   </channel>
   <channel id="Premier 1 HD.uk">
     <display-name>UK: Premier Sport 1 FHD</display-name>
+    <display-name>UK: Premier Sport 1 HD</display-name>
+    <display-name>UK: One Fight FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/premier-sports-1-uk.png"/>
   </channel>
   <channel id="UK: Premier Sport 1 FHD">
@@ -3642,6 +3705,7 @@
   </channel>
   <channel id="Premier Sports 2 HD">
     <display-name>UK: Premier Sport 2 FHD</display-name>
+    <display-name>UK: Premier Sport 2 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/premier-sports-2-uk.png"/>
   </channel>
   <channel id="UK: Premier Sport 2 FHD">
@@ -3674,6 +3738,9 @@
   </channel>
   <channel id="SkySp News HD.uk">
     <display-name>UK: Sky Sport News FHD P50</display-name>
+    <display-name>UK: Sky Sport News FHD</display-name>
+    <display-name>UK: Sky Sport News HD</display-name>
+    <display-name>UK: Sky Sports News HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-news-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport News FHD P50">
@@ -3726,6 +3793,11 @@
   </channel>
   <channel id="SkySp PL HD.uk">
     <display-name>UK: Sky Sport Premier League FHD P50</display-name>
+    <display-name>UK: Sky Sport Premier League 4K</display-name>
+    <display-name>UK: Sky Sport PL P50</display-name>
+    <display-name>UK: Sky Sport PL HD</display-name>
+    <display-name>UK: Sky Sport PL</display-name>
+    <display-name>UK: Sky Sport Premier League HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-premier-league-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Premier League FHD P50">
@@ -3734,6 +3806,7 @@
   </channel>
   <channel id="SkySportsPremierLeagueHD.uk">
     <display-name>UK: Sky Sport Premier League FHD</display-name>
+    <display-name>UK: Sky Sport Plus FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-premier-league-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Premier League FHD">
@@ -3758,6 +3831,9 @@
   </channel>
   <channel id="SkySpCricket HD.uk">
     <display-name>UK: Sky Sport Cricket FHD P50</display-name>
+    <display-name>UK: Sky Sport Cricket P50</display-name>
+    <display-name>UK: Sky Sport Cricket HD</display-name>
+    <display-name>UK: Sky Sport Cricket</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-cricket-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Cricket FHD P50">
@@ -3806,6 +3882,8 @@
   </channel>
   <channel id="SkySp Fball HD.uk">
     <display-name>UK: Sky Sport Football FHD P50</display-name>
+    <display-name>UK: Sky Sport Football P50</display-name>
+    <display-name>UK: Sky Sport Football HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-football-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Football FHD P50">
@@ -3834,6 +3912,8 @@
   </channel>
   <channel id="SkySp+ HD.uk">
     <display-name>UK: Sky Sport Plus FHD P50</display-name>
+    <display-name>UK: Sky Sport Plus P50</display-name>
+    <display-name>UK: Sky Sport Plus HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-plus-hz-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Plus FHD P50">
@@ -3858,6 +3938,9 @@
   </channel>
   <channel id="SkySp Golf HD.uk">
     <display-name>UK: Sky Sport Golf FHD P50</display-name>
+    <display-name>UK: Sky Sport Golf P50</display-name>
+    <display-name>UK: Sky Sport Golf HD</display-name>
+    <display-name>UK: Sky Sport Golf</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-golf-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Golf FHD P50">
@@ -3886,6 +3969,8 @@
   </channel>
   <channel id="SkySp Tennis HD.uk">
     <display-name>UK: Sky Sport Tennis FHD P50</display-name>
+    <display-name>UK: Sky Sport Tennis P50</display-name>
+    <display-name>UK: Sky Sport Tennis FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-tennis-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Tennis FHD P50">
@@ -3914,6 +3999,7 @@
   </channel>
   <channel id="Sky Sports Action HD">
     <display-name>UK: Sky Sport Action FHD</display-name>
+    <display-name>UK: Sky Sport Action HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-action-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Action FHD">
@@ -3930,6 +4016,10 @@
   </channel>
   <channel id="SkySp Mix HD.uk">
     <display-name>UK: Sky Sport Mix FHD P50</display-name>
+    <display-name>UK: Sky Sport MIX P50</display-name>
+    <display-name>UK: Sky Sport Mix FHD</display-name>
+    <display-name>UK: Sky Sport Mix HD</display-name>
+    <display-name>UK: Sky Sports MIX</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-mix-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Mix FHD P50">
@@ -3954,6 +4044,7 @@
   </channel>
   <channel id="SkySp Racing HD.uk">
     <display-name>UK: Sky Sport Racing FHD P50</display-name>
+    <display-name>UK: Sky Sport Racing FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-racing-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Racing FHD P50">
@@ -3962,6 +4053,7 @@
   </channel>
   <channel id="SkySp Racing.uk">
     <display-name>UK: Sky Sport Racing P50</display-name>
+    <display-name>UK: Sky Sport Racing</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-racing-uk.png"/>
   </channel>
   <channel id="UK: Sky Sport Racing P50">
@@ -5474,6 +5566,7 @@
   </channel>
   <channel id="Film4 HD.uk">
     <display-name>UK: Film 4 HD</display-name>
+    <display-name>UK: Film4 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/film-4-uk.png"/>
   </channel>
   <channel id="UK: Film 4 HD">
@@ -6018,6 +6111,7 @@
   </channel>
   <channel id="MUTV HD.uk">
     <display-name>UK: MUTV</display-name>
+    <display-name>UK: MUTV HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/mutv-uk.png"/>
   </channel>
   <channel id="UK: MUTV">
@@ -6894,6 +6988,7 @@
   </channel>
   <channel id="RTE One UK">
     <display-name>IE: RTE 1 HD</display-name>
+    <display-name>IE: RTE 1</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/ireland/rte-one-ie.png"/>
   </channel>
   <channel id="IE: RTE 1 HD">
@@ -10282,6 +10377,9 @@
   </channel>
   <channel id="Fox Sports 1 HDTV - FS1HD.us">
     <display-name>US: NESN UHD</display-name>
+    <display-name>US: FOX Sport 1 HD</display-name>
+    <display-name>US: FOX Sport 1</display-name>
+    <display-name>US: FOX Sports UHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-1-us.png"/>
   </channel>
   <channel id="US: NESN UHD">
@@ -10298,6 +10396,7 @@
   </channel>
   <channel id="AandE Network (East).us">
     <display-name>US: A&amp;E HD</display-name>
+    <display-name>US: A&amp;E TV HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/a-and-e-us.png"/>
   </channel>
   <channel id="US: A&amp;E HD">
@@ -10334,6 +10433,7 @@
   </channel>
   <channel id="ABCNewsLive.us">
     <display-name>US: ABC News</display-name>
+    <display-name>US: ABC News HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/abc-news-us.png"/>
   </channel>
   <channel id="US: ABC News">
@@ -10378,6 +10478,7 @@
   </channel>
   <channel id="AMC (East).us">
     <display-name>US: AMC</display-name>
+    <display-name>US: AMC HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/amc-us.png"/>
   </channel>
   <channel id="US: AMC">
@@ -10390,6 +10491,7 @@
   </channel>
   <channel id="Animal Planet HDTV (East).us">
     <display-name>US: ANIMAL PLANET</display-name>
+    <display-name>US: Animal Planet HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/animal-planet-us.png"/>
   </channel>
   <channel id="US: ANIMAL PLANET">
@@ -10410,6 +10512,7 @@
   </channel>
   <channel id="ATTSportsNetPittsburgh.us">
     <display-name>US: AT&amp;T Sports Net HD</display-name>
+    <display-name>US: At&amp;t SportsNet Pittsburgh</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/at-and-t-sportsnet-us.png"/>
   </channel>
   <channel id="US: AT&amp;T Sports Net HD">
@@ -10462,6 +10565,7 @@
   </channel>
   <channel id="BallySportsDetroit.us">
     <display-name>US: Fanduel Sports Detroit</display-name>
+    <display-name>US: Fanduel Sports Detroit HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fanduel-tv-us.png"/>
   </channel>
   <channel id="US: Fanduel Sports Detroit">
@@ -10610,6 +10714,8 @@
   </channel>
   <channel id="beIN Sports HDTV (English) - beIn.us">
     <display-name>US: BEIN SPORTS Connect FHD</display-name>
+    <display-name>US: BEIN SPORTS US</display-name>
+    <display-name>US: Bein Sports USA HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bein-sports-us.png"/>
   </channel>
   <channel id="US: BEIN SPORTS Connect FHD">
@@ -10678,6 +10784,7 @@
   </channel>
   <channel id="BET Her.us">
     <display-name>US: BET</display-name>
+    <display-name>US: BET Her</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bet-us.png"/>
   </channel>
   <channel id="US: BET">
@@ -10722,6 +10829,8 @@
   </channel>
   <channel id="Bravo (East).us">
     <display-name>US: Bravo</display-name>
+    <display-name>US: BRAVO HD</display-name>
+    <display-name>US: Bravo HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bravo-us.png"/>
   </channel>
   <channel id="US: Bravo">
@@ -10738,6 +10847,7 @@
   </channel>
   <channel id="WWORDT3.us">
     <display-name>US: Buzzer</display-name>
+    <display-name>US: Buzzr</display-name>
     <icon src="https://placehold.co/400x225/1c1c1e/ffffff/png?text=Buzzer"/>
   </channel>
   <channel id="US: Buzzer">
@@ -10846,6 +10956,8 @@
   </channel>
   <channel id="Five Star Max.us">
     <display-name>US: Cinemax 5 Max</display-name>
+    <display-name>US: Cinemax 5 Star Max</display-name>
+    <display-name>US: Cinemax 5 StarMax</display-name>
     <icon src="https://raw.githubusercontent.com/Kev506/tv/master/countries/united-states/cinemax-5-starmax-us.png"/>
   </channel>
   <channel id="US: Cinemax 5 Max">
@@ -10958,6 +11070,7 @@
   </channel>
   <channel id="Comedy Central (East).us">
     <display-name>US: COMEDY CENTRAL</display-name>
+    <display-name>US: COMEDY CENTRAL HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/comedy-central-us.png"/>
   </channel>
   <channel id="US: COMEDY CENTRAL">
@@ -11038,6 +11151,7 @@
   </channel>
   <channel id="The Discovery Channel HDTV (East).us">
     <display-name>US: Discovery Channel HD</display-name>
+    <display-name>US: DISCOVERY CHANNEL HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/discovery-channel-us.png"/>
   </channel>
   <channel id="US: Discovery Channel HD">
@@ -11182,6 +11296,8 @@
   </channel>
   <channel id="ESPN - ESPN.us">
     <display-name>US: ESPN</display-name>
+    <display-name>US: ESPN FHD</display-name>
+    <display-name>US: ESPN HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/espn-us.png"/>
   </channel>
   <channel id="US: ESPN">
@@ -11194,6 +11310,7 @@
   </channel>
   <channel id="ESPN2 - ESPN2.us">
     <display-name>US: ESPN 2 HD</display-name>
+    <display-name>US: ESPN 2 FHD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/espn-2-us.png"/>
   </channel>
   <channel id="US: ESPN 2 HD">
@@ -11382,6 +11499,7 @@
   </channel>
   <channel id="foxdeportes.us">
     <display-name>US: FOX Deportes HD [Multi-Audio]</display-name>
+    <display-name>US: FOX Deportes [Multi-Audio]</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-us.png"/>
   </channel>
   <channel id="US: FOX Deportes HD [Multi-Audio]">
@@ -11402,6 +11520,7 @@
   </channel>
   <channel id="Fox Sports 2 HDTV - FS2HD.us">
     <display-name>US: FOX Sport 2 HD</display-name>
+    <display-name>US: FOX Sport 2</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-2-us.png"/>
   </channel>
   <channel id="US: FOX Sport 2 HD">
@@ -11538,6 +11657,7 @@
   </channel>
   <channel id="Hallmark Channel (East).us">
     <display-name>US: Hallmark Drama</display-name>
+    <display-name>US: HALLMARK HD</display-name>
     <icon src="https://raw.githubusercontent.com/Kev506/tv/master/countries/united-states/hallmark-drama-us.png"/>
   </channel>
   <channel id="US: Hallmark Drama">
@@ -11578,6 +11698,7 @@
   </channel>
   <channel id="HBO Family HDTV (East).us">
     <display-name>US: HBO Family</display-name>
+    <display-name>US: HBO Family HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-family-us.png"/>
   </channel>
   <channel id="US: HBO Family">
@@ -11662,6 +11783,7 @@
   </channel>
   <channel id="History (East).us">
     <display-name>US: HISTORY</display-name>
+    <display-name>US: HISTORY HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/history-channel-us.png"/>
   </channel>
   <channel id="US: HISTORY">
@@ -11762,6 +11884,7 @@
   </channel>
   <channel id="NBA TV HDTV - NBA HD.us">
     <display-name>US: LIVE NBA 1 HD</display-name>
+    <display-name>US: NBA TV</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-tv-us.png"/>
   </channel>
   <channel id="US: LIVE NBA 1 HD">
@@ -11858,6 +11981,7 @@
   </channel>
   <channel id="MSGPlus.us">
     <display-name>US: MSG Plus</display-name>
+    <display-name>US: MSG Plus HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/msg-plus-us.png"/>
   </channel>
   <channel id="US: MSG Plus">
@@ -11918,6 +12042,7 @@
   </channel>
   <channel id="National Geographic Channel.us">
     <display-name>US: NAT GEO HD</display-name>
+    <display-name>US: National Geographic HD</display-name>
     <icon src="https://placehold.co/400x225/1c1c1e/ffffff/png?text=NAT+GEO"/>
   </channel>
   <channel id="US: NAT GEO HD">
@@ -11958,6 +12083,7 @@
   </channel>
   <channel id="nbcsnwashington.us">
     <display-name>US: NBC SPORT</display-name>
+    <display-name>US: NBCSN WASHINGTON HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbc-sports-us.png"/>
   </channel>
   <channel id="US: NBC SPORT">
@@ -11966,6 +12092,7 @@
   </channel>
   <channel id="NBC Sports Bay Area (Dish) - NBCSBA.us">
     <display-name>US: NBC Sports Bay Area</display-name>
+    <display-name>US: NBCSN BAY AREA HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbc-sports-us.png"/>
   </channel>
   <channel id="US: NBC Sports Bay Area">
@@ -11998,6 +12125,7 @@
   </channel>
   <channel id="nbcsportsnetwork.us">
     <display-name>US: NBCSN HD</display-name>
+    <display-name>US: NBCSN Gold HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbcsn-us.png"/>
   </channel>
   <channel id="US: NBCSN HD">
@@ -12138,6 +12266,7 @@
   </channel>
   <channel id="Nickelodeon (West).us">
     <display-name>US: NICKELODEN HD</display-name>
+    <display-name>US: NICKELODEON KIDS</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nickelodeon-us.png"/>
   </channel>
   <channel id="US: NICKELODEN HD">
@@ -12198,6 +12327,7 @@
   </channel>
   <channel id="Oxygen (East).us">
     <display-name>US: Oxygen</display-name>
+    <display-name>US: OxyGen HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/oxygen-us.png"/>
   </channel>
   <channel id="US: Oxygen">
@@ -12490,6 +12620,7 @@
   </channel>
   <channel id="spike.ca">
     <display-name>US: SPIKE / PARA HD</display-name>
+    <display-name>US: SPIKE TV</display-name>
     <icon src="https://jaruba.github.io/channel-logos/export/transparent-color/n2GcqhLEJF1elvp9v5XylSByM5J.png"/>
   </channel>
   <channel id="US: SPIKE / PARA HD">
@@ -12514,6 +12645,7 @@
   </channel>
   <channel id="STARZ Cinema (East).us">
     <display-name>US: Starz Cinema</display-name>
+    <display-name>US: Starz Cinema HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-cinema-us.png"/>
   </channel>
   <channel id="US: Starz Cinema">
@@ -12542,6 +12674,7 @@
   </channel>
   <channel id="STARZ Edge HD (East).us">
     <display-name>US: STARZ EDGE HD</display-name>
+    <display-name>US: Starz Edge HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-edge-us.png"/>
   </channel>
   <channel id="US: STARZ EDGE HD">
@@ -12750,6 +12883,7 @@
   </channel>
   <channel id="USA Network HDTV (East).us">
     <display-name>US: USA Network</display-name>
+    <display-name>US: USA Network HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/usa-us.png"/>
   </channel>
   <channel id="US: USA Network">
@@ -12770,6 +12904,7 @@
   </channel>
   <channel id="VH1 (East).us">
     <display-name>US: VH1 Classic</display-name>
+    <display-name>US: VH1 HD</display-name>
     <icon src="https://jaruba.github.io/channel-logos/export/transparent-color/nXv4IJqVHwFcAnDyJMv4P8UbrwS.png"/>
   </channel>
   <channel id="US: VH1 Classic">
@@ -12806,6 +12941,7 @@
   </channel>
   <channel id="wgnamerica.us">
     <display-name>US: WGN America</display-name>
+    <display-name>US: WGN News</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/wgn-america-us.png"/>
   </channel>
   <channel id="US: WGN America">
@@ -12834,6 +12970,7 @@
   </channel>
   <channel id="World Fishing Network HDTV (U.S.) - WFNHD.us">
     <display-name>US: World Fight Channel HD</display-name>
+    <display-name>US: World Fishing Network</display-name>
     <icon src="https://placehold.co/400x225/1c1c1e/ffffff/png?text=World+Fight+Channel"/>
   </channel>
   <channel id="US: World Fight Channel HD">
@@ -12862,6 +12999,7 @@
   </channel>
   <channel id="WWENetwork.us">
     <display-name>US: WWE HD</display-name>
+    <display-name>US: WWE Network</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/wwe-us.png"/>
   </channel>
   <channel id="US: WWE HD">
@@ -17638,6 +17776,7 @@
   </channel>
   <channel id="foxleaguehd.au">
     <display-name>AU: Fox Sports 502 FHD</display-name>
+    <display-name>AU: FOX Sport 502 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/fox-sports-hd-hz-au.png"/>
   </channel>
   <channel id="AU: Fox Sports 502 FHD">
@@ -17662,6 +17801,7 @@
   </channel>
   <channel id="FOX SPORTS 503 FS3.au">
     <display-name>AU: Fox Sports 503</display-name>
+    <display-name>AU: Fox Sports 505</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/fox-sports-503-au.png"/>
   </channel>
   <channel id="AU: Fox Sports 503">
@@ -17670,6 +17810,7 @@
   </channel>
   <channel id="foxfootyhd.au">
     <display-name>AU: Fox Sports 504 FHD</display-name>
+    <display-name>AU: Fox Sports 504 HD</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/fox-sports-hd-hz-au.png"/>
   </channel>
   <channel id="AU: Fox Sports 504 FHD">
@@ -17698,6 +17839,7 @@
   </channel>
   <channel id="FOX SPORTS 506 HD SPE.au">
     <display-name>AU: Fox Sports 506 FHD</display-name>
+    <display-name>AU: Fox Sports 506</display-name>
     <icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/australia/fox-sports-506-au.png"/>
   </channel>
   <channel id="AU: Fox Sports 506 FHD">
