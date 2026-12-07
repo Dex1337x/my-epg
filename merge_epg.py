@@ -447,7 +447,17 @@ def main():
     covered = lambda done: {n for c in done for n in all_names.get(c, [])}
     have = covered(fresh)
     missing = {cid: n for cid, n in all_names.items() if cid not in fresh and cid not in have}
-    hints = {c: id_name(c) for c in missing if c in provider_ids and ":" not in c}
+    # also match on the provider's channel ID ('9HD.au' -> '9HD'), but only for our countries,
+    # so e.g. 'Super.it' never picks up a Polish channel's listings
+    hints = {}
+    for c in missing:
+        if c not in provider_ids or ":" in c:
+            continue
+        own = {country_of(n) for n in missing[c]} - {None}
+        foreign = any(re.match(r"^\s*[A-Z]{2,4}\s*:", n) and not country_of(n) for n in missing[c])
+        cc = SUFFIX_COUNTRY.get(c.rsplit(".", 1)[-1].lower())
+        if not foreign and (own or ({cc} if cc else set())):
+            hints[c] = id_name(c)
     print(f"Channels needing listings: {len(missing)} - filling from public guides:")
     filled = fill_from_public(missing, extra_progs, hints)
     print(f"Filled {len(filled)} of them.")
