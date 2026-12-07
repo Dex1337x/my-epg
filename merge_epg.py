@@ -10,8 +10,11 @@ Builds one TV guide with your provider's programme listings AND custom logos.
    get a logo.
 4. Writes epg.xml.gz, which the workflow publishes.
 
-Channels with no listings from the provider are filled in from free public
-guides (Freeview UK, i.mjh.nz AU/NZ, epgshare01), matched by channel name.
+Channels with no listings from the provider, or whose provider listings run
+out within PROVIDER_MIN_HOURS, are filled in from free public guides
+(Freeview UK, i.mjh.nz AU/NZ, epgshare01), matched by channel name.
+Duplicate channels (same name, different ID) get a copy of the listings, so
+the app shows programmes whichever of the two it picks.
 
 Runs on GitHub Actions; only needs Python 3.
 """
@@ -23,6 +26,7 @@ from datetime import datetime, timedelta, timezone
 import os
 import sys
 import tempfile
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -57,8 +61,19 @@ NEIGHBOURS = {"uk": {"uk", "ie"}, "ie": {"ie", "uk"}, "au": {"au", "nz"}, "nz": 
 ALIASES = {"rtejr": ["rtekidsjr", "rtejunior"], "rtenews": ["rtenewsnow"],
            "tv3ir": ["virginmedia1"], "tv3": ["virginmedia1"], "3e": ["virginmedia2"],
            "utvireland": ["utv"], "rte": ["rte1"], "rtenewsnow": ["rtenews"],
-           "virginmedia1": ["tv3"], "cula4": ["cula4"], "oireachtas": ["oireachtastv"]}
+           "virginmedia1": ["tv3"], "cula4": ["cula4"], "oireachtas": ["oireachtastv"],
+           # renamed / rebranded UK channels
+           "watch": ["w"], "pick": ["skymix"], "h2": ["skyhistory2"], "history": ["skyhistory"],
+           "cbsreality": ["cbsjustice"], "truetv": ["trutv"],
+           # NZ
+           "maori": ["whakaatamaori", "maoritelevision"], "maoritv": ["whakaatamaori"],
+           # AU: Fox Sports channel numbers -> names used by the public guides
+           "foxsport501": ["foxcricket"], "foxsport502": ["foxleague"],
+           "foxsport504": ["foxfooty"], "foxsport507": ["foxsportmore"],
+           "foxclassic": ["classics", "foxtelclassics"]}
 DAYS_AHEAD = 4          # how much of the public guides to copy
+# provider listings that run out sooner than this are replaced from the public guides
+PROVIDER_MIN_HOURS = int(os.environ.get("PROVIDER_MIN_HOURS", "24"))
 UA = os.environ.get("IPTV_UA", "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36")
 
 
@@ -121,7 +136,9 @@ COUNTRY_OF = {"uk": "uk", "gb": "uk", "ie": "ie", "irl": "ie", "pl": "pl", "au":
 
 
 REGIONS = {"lon", "london", "scot", "scotland", "wal", "wales", "ni", "hd", "uhd", "sd",
-           "fhd", "east", "west", "eng", "england", "us", "uk", "ie"}
+           "fhd", "east", "west", "eng", "england", "us", "uk", "ie",
+           "sydney", "melbourne", "brisbane", "adelaide", "perth", "hobart", "darwin", "canberra"}
+SUFFIX_COUNTRY = {"uk": "uk", "ie": "ie", "pl": "pl", "au": "au", "nz": "nz", "us": "us"}
 SPELLINGS = [  # (pattern, replacement) on the squashed name, so both sides spell alike
     (r"sports", "sport"), (r"skysp(?:ort)?", "skysport"), (r"mainev(?:ent)?s?", "mainevent"),
     (r"fball", "football"), (r"premierleague", "pl"), (r"skymovies", "skycinema"),
@@ -133,9 +150,11 @@ CALLSIGN = re.compile(r"(?:\(|\b)([KW][A-Z]{2,3})(?:-?(?:DT|TV|LD|CD)(\d?))?(?:\
 def key(name):
     """'UK: Sky Sport Main Event FHD' and 'SkySpMainEvHD' -> 'skysportmainevent'"""
     s = PREFIX.sub("", name or "")
+    s = re.sub(r"\s{2,}1\s*$", " plus 1", s)            # 'ITV 1  1' is 'ITV 1 +1' with the + lost
     s = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", s)
     s = QUALITY.sub(" ", s).lower().replace("&", " and ").replace("+", " plus ")
-    s = s.translate(str.maketrans("ąćęłńóśźżéáíú", "acelnoszzeaiu"))
+    s = unicodedata.normalize("NFKD", s.replace("ł", "l"))     # Māori -> maori, Fabuła -> fabula
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
     toks = [NUMS.get(t, t) for t in re.findall(r"[a-z0-9]+", s)]
     if len(toks) > 1:
         toks = [t for t in toks if t not in REGIONS] or toks
@@ -158,19 +177,61 @@ def callsign(name):
     return None
 
 
-def keys_of(name):
+def keys_of(name, cc=None):
     k = key(name)
+    cc = country_of(name) or cc
     out = {k, *ALIASES.get(k, [])} if k else set()
+    if "skycinema" in k:                         # 'Sky Movies Drama' is 'Sky Drama' in the guides
+        out.add(k.replace("skycinema", "sky"))
+    if cc == "au":                               # 'FOX Comedy' / 'Movies Family' are Foxtel channels
+        if k.startswith("fox") and not k.startswith("foxsport"):
+            out |= {k[3:], "foxtel" + k[3:]}
+        if k.startswith("movies"):
+            out.add("foxtel" + k)
     cs = callsign(name)
-    if cs and country_of(name) in ("us", None):
+    if cs and cc in ("us", None):
         out.add(cs)
-    return out
+    return {x for x in out if x}
 
 
 def id_name(cid):
     """'RTE.One.HD.ie' -> 'RTE One HD' (public guides often put the name in the ID)"""
     s = re.sub(r"\.[a-z]{2,3}$", "", cid or "")
-    return re.sub(r"[._]+", " ", s.replace("&amp;", "&"))
+    return re.sub(r"[._]+", " ", s.replace("&amp;", "&")).strip()
+
+
+def camel(s):
+    """'9GemSydney' -> '9 Gem Sydney', 'ABCNewsSydney' -> 'ABC News Sydney'"""
+    s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", s or "")
+    return re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", s)
+
+
+def to_utc(stamp):
+    """XMLTV time '20261206131000 +0100' -> aware UTC datetime (None if unreadable)"""
+    try:
+        d = datetime.strptime((stamp or "")[:14], "%Y%m%d%H%M%S")
+    except ValueError:
+        return None
+    m = re.match(r"\s*([+-])(\d\d):?(\d\d)", stamp[14:])
+    if m:
+        off = timedelta(hours=int(m.group(2)), minutes=int(m.group(3)))
+        d = d - off if m.group(1) == "+" else d + off
+    return d.replace(tzinfo=timezone.utc)
+
+
+def prog_line(el):
+    """One programme per line (newlines in descriptions escaped), so lines can be filtered later."""
+    el.tail = None
+    s = ET.tostring(el, encoding="unicode")
+    return "  " + s.replace("\r", "").replace("\n", "&#10;") + "\n"
+
+
+CHAN_ATTR = re.compile(r' channel="([^"]*)"')
+
+
+def unesc(s):
+    return (s.replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">")
+             .replace("&amp;", "&"))
 
 
 def country_of(name):
@@ -179,10 +240,8 @@ def country_of(name):
 
 
 def window_ok(el, now):
-    try:
-        stop = datetime.strptime(el.get("stop", "")[:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-        start = datetime.strptime(el.get("start", "")[:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-    except ValueError:
+    stop, start = to_utc(el.get("stop")), to_utc(el.get("start"))
+    if not (stop and start):
         return True
     return stop > now - timedelta(hours=12) and start < now + timedelta(days=DAYS_AHEAD)
 
@@ -203,15 +262,22 @@ def fetch_guide(url):
     return io.BytesIO(raw)
 
 
-def fill_from_public(missing, progs):
-    """missing: {our_channel_id: [names]} with no provider listings.
+def fill_from_public(missing, progs, hints=None):
+    """missing: {our_channel_id: [names]} with no (or too short) provider listings.
+    hints: {our_channel_id: extra name to match on, e.g. from the provider's ID}.
     Copies programmes from public guides, re-labelled with our channel id."""
     want = {}                                        # (country, key) -> [our ids]
+    hints = hints or {}
     for cid, names in missing.items():
-        for n in names:
-            for k in keys_of(n):
-                if len(k) >= 2:
-                    want.setdefault((country_of(n), k), set()).add(cid)
+        cc = (next((country_of(n) for n in names if country_of(n)), None)
+              or SUFFIX_COUNTRY.get(cid.rsplit(".", 1)[-1].lower()))
+        labels = [(n, country_of(n) or cc) for n in names]
+        if hints.get(cid):
+            labels += [(hints[cid], cc), (camel(hints[cid]), cc)]
+        for n, c in labels:
+            for k in keys_of(n, c):
+                if len(k) >= 2 or (len(k) == 1 and c):     # 'Three' -> '3' is fine within NZ
+                    want.setdefault((c, k), set()).add(cid)
     filled, now = set(), datetime.now(timezone.utc)
     for country, url in SUPPLEMENTS:
         ok = ({c for c, _ in want} if country == "any"
@@ -229,28 +295,30 @@ def fill_from_public(missing, progs):
             print(f"  (skipped {url.rsplit('/', 1)[-1]}: {type(e).__name__})")
             continue
         mapping, copied, got = {}, 0, set()
-        for _, el in ET.iterparse(src, events=("end",)):
-            if el.tag == "channel":
-                labels = [d.text for d in el.findall("display-name") if d.text]
-                labels.append(id_name(el.get("id")))
-                ks = {key(lab) for lab in labels}
-                if country in ("us", "any"):
-                    ks |= {callsign(lab) for lab in labels + [el.get("id", "")]} - {None}
-                for k in ks:
-                    ids = by_key.get(k)
-                    if ids:
-                        mapping.setdefault(el.get("id"), set()).update(ids)
-                el.clear()
-            elif el.tag == "programme":
-                ours = mapping.get(el.get("channel"))
-                if ours and window_ok(el, now):
-                    for cid in ours:
-                        el.set("channel", cid)
-                        el.tail = "\n"
-                        progs.write("  " + ET.tostring(el, encoding="unicode"))
-                        copied += 1
-                        got.add(cid)
-                el.clear()
+        try:
+            for _, el in ET.iterparse(src, events=("end",)):
+                if el.tag == "channel":
+                    labels = [d.text for d in el.findall("display-name") if d.text]
+                    labels += [id_name(el.get("id")), camel(id_name(el.get("id")))]
+                    ks = {key(lab) for lab in labels}
+                    if country in ("us", "any"):
+                        ks |= {callsign(lab) for lab in labels + [el.get("id", "")]} - {None}
+                    for k in ks:
+                        ids = by_key.get(k)
+                        if ids:
+                            mapping.setdefault(el.get("id"), set()).update(ids)
+                    el.clear()
+                elif el.tag == "programme":
+                    ours = mapping.get(el.get("channel"))
+                    if ours and window_ok(el, now):
+                        for cid in ours:
+                            el.set("channel", cid)
+                            progs.write(prog_line(el))
+                            copied += 1
+                            got.add(cid)
+                    el.clear()
+        except (ET.ParseError, EOFError, OSError) as e:   # broken download: keep what was read
+            print(f"  ({url.rsplit('/', 1)[-1]} stopped early: {type(e).__name__})")
         filled |= got
         print(f"  {url.rsplit('/', 1)[-1]}: listings for {len(got)} more channels "
               f"({copied} programmes, {time.time() - t0:.0f}s)")
@@ -271,8 +339,10 @@ def clean_title(name):
     return re.sub(r"\s+", " ", t).strip(" |:-") or name
 
 
-def placeholders(missing, progs):
-    """Blocks showing the channel name, so the guide never says 'No information'."""
+def placeholders(missing, progs, after=None):
+    """Blocks showing the channel name, so the guide never says 'No information'.
+    after: {channel: time} - only add blocks after the provider's own listings end."""
+    after = after or {}
     now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     start0 = now - timedelta(hours=now.hour % BLOCK_HOURS) - timedelta(hours=12)
     end = now + timedelta(days=DAYS_AHEAD)
@@ -296,6 +366,10 @@ def placeholders(missing, progs):
                 blocks.append((t, t2, title, "No guide listings for this channel."))
             t = t2
         for st, sp, ti, de in sorted(blocks):
+            if cid in after:
+                if sp <= after[cid]:
+                    continue
+                st = max(st, after[cid])
             progs.write(f'  <programme start="{fmt(st)}" stop="{fmt(sp)}" channel="{esc(cid)}">'
                         f'<title>{esc(ti)}</title><desc>{esc(de)}</desc></programme>\n')
             n += 1
@@ -307,20 +381,30 @@ def esc(s):
              .replace('"', "&quot;"))
 
 
+EVENTISH = re.compile(r"Live During|PPV|Event|\||\bDD \d|NATIONAL LEAGUE|Sky Sport\+ \d|Sky Store|"
+                      r"FIXTURES|POP UP|Paramount\+ \d|Stan Sport|AFL Live|RUGBY PASS|DAZN|\bVOD\b|PL: PRO ",
+                      re.I)
+
+
 def main():
     by_id, by_name, entries = load_logos()
     guide = open_provider_guide(provider_url())
+    now = datetime.now(timezone.utc)
+    good_until = now + timedelta(hours=PROVIDER_MIN_HOURS)
+    far = now + timedelta(days=365)
 
     out = gzip.open(OUT_FILE, "wt", encoding="utf-8")
     out.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="my-epg">\n')
     seen_ids, n_chan, n_logo, n_prog = set(), 0, 0, 0
-    progs = tempfile.TemporaryFile("w+", encoding="utf-8")   # programmes go after all channels
-    has_listings, all_names = set(), {}
+    prov = tempfile.TemporaryFile("w+", encoding="utf-8")    # provider programmes
+    extra_progs = tempfile.TemporaryFile("w+", encoding="utf-8")   # public guides + placeholders
+    prov_end, all_names, provider_ids = {}, {}, set()
     for event, el in ET.iterparse(guide, events=("end",)):
         if el.tag == "channel":
             n_chan += 1
             cid = el.get("id", "")
             seen_ids.add(cid)
+            provider_ids.add(cid)
             names = [d.text.strip() for d in el.findall("display-name") if d.text]
             all_names.setdefault(cid, []).extend(names)
             url = by_id.get(cid) or next((by_name[n.lower()] for n in names
@@ -335,10 +419,16 @@ def main():
             el.clear()
         elif el.tag == "programme":
             n_prog += 1
-            has_listings.add(el.get("channel", ""))
-            el.tail = "\n"
-            progs.write("  " + ET.tostring(el, encoding="unicode"))
+            c = el.get("channel", "")
+            stop = to_utc(el.get("stop")) or far
+            if stop > prov_end.get(c, stop - timedelta(seconds=1)):
+                prov_end[c] = stop
+            prov.write(prog_line(el))
             el.clear()
+    fresh = {c for c, e in prov_end.items() if e >= good_until}
+    stale = set(prov_end) - fresh
+    print(f"Provider listings: {len(fresh)} channels cover the next {PROVIDER_MIN_HOURS}h, "
+          f"{len(stale)} run out sooner (will try the public guides for those)")
     # channels the provider guide doesn't have: logo only (matched by ID or name in the app)
     extra = 0
     for cid, names, url in entries:
@@ -353,29 +443,62 @@ def main():
     for cid, names, _ in entries:                  # logo names = your app's channel names
         if cid in all_names:
             all_names[cid].extend(names)
+    all_names = {c: list(dict.fromkeys(n)) for c, n in all_names.items()}
     covered = lambda done: {n for c in done for n in all_names.get(c, [])}
-    have = covered(has_listings)
-    missing = {cid: list(dict.fromkeys(n)) for cid, n in all_names.items()
-               if cid not in has_listings and cid not in have}
-    print(f"Channels without provider listings: {len(missing)} - filling from public guides:")
-    filled = fill_from_public(missing, progs)
-    print(f"Filled {len(filled)} of them; {len(missing) - len(filled)} still without listings "
-          "(mostly event/PPV channels).")
+    have = covered(fresh)
+    missing = {cid: n for cid, n in all_names.items() if cid not in fresh and cid not in have}
+    hints = {c: id_name(c) for c in missing if c in provider_ids and ":" not in c}
+    print(f"Channels needing listings: {len(missing)} - filling from public guides:")
+    filled = fill_from_public(missing, extra_progs, hints)
+    print(f"Filled {len(filled)} of them.")
+
+    # same channel name on two IDs: give the empty one a copy of the listings
+    owner = {}
+    for c in [*sorted(fresh), *sorted(filled)]:
+        for n in all_names.get(c, []):
+            owner.setdefault(n, c)
+    twins = {}
+    for c, names in all_names.items():
+        if c in fresh or c in filled:
+            continue
+        src = next((owner[n] for n in names if owner.get(n, c) != c), None)
+        if src:
+            twins[c] = src
+    copies = {}
+    for c, src in twins.items():
+        copies.setdefault(src, []).append(c)
+    drop = stale & (filled | set(twins))           # provider's short listings replaced
+    print(f"Duplicate channels given a copy of the listings: {len(twins)}; "
+          f"short provider listings replaced: {len(drop)}")
+
+    rest = {c: n for c, n in missing.items() if c not in filled and c not in twins}
     if PLACEHOLDERS:
-        have = covered(has_listings | filled)
-        rest = {c: n for c, n in missing.items() if c not in filled and c not in have}
+        after = {c: prov_end[c] for c in rest if c in stale}
         print(f"Placeholder listings added for {len(rest)} channels "
-              f"({placeholders(rest, progs)} blocks).")
-    progs.seek(0)
-    while True:
-        chunk = progs.read(1 << 20)
-        if not chunk:
-            break
-        out.write(chunk)
+              f"({placeholders(rest, extra_progs, after)} blocks).")
+    # names still without real listings, for checking the matching in the log
+    unmatched = sorted({n for c in rest if c not in stale for n in all_names[c][:1]
+                        if country_of(n) in ("uk", "ie", "pl", "au", "nz") and not EVENTISH.search(n)})
+    if unmatched:
+        print(f"Still no listings for {len(unmatched)} UK/IE/PL/AU/NZ channels: " + " ; ".join(unmatched[:400]))
+
+    n_out = 0
+    for f, is_prov in ((prov, True), (extra_progs, False)):
+        f.seek(0)
+        for line in f:
+            m = CHAN_ATTR.search(line)
+            ch = unesc(m.group(1)) if m else ""
+            if is_prov and ch in drop:
+                continue
+            out.write(line)
+            n_out += 1
+            for twin in copies.get(ch, ()):
+                out.write(line.replace(m.group(0), f' channel="{esc(twin)}"', 1))
+                n_out += 1
     out.write("</tv>\n")
     out.close()
     print(f"Provider channels: {n_chan} (logo added to {n_logo}), programmes: {n_prog}, "
-          f"logo-only channels added: {extra}")
+          f"logo-only channels added: {extra}, programmes written: {n_out}")
     print(f"Wrote {OUT_FILE}: {os.path.getsize(OUT_FILE) // 1024} KB")
 
 

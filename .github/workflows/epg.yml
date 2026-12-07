@@ -2,7 +2,7 @@ name: Build TV guide
 
 on:
   schedule:
-    - cron: "17 */4 * * *"   # every 4 hours (00:17, 04:17, 08:17 ... UTC)
+    - cron: "17 */2 * * *"   # every 2 hours (00:17, 02:17, 04:17 ... UTC)
   workflow_dispatch:          # "Run workflow" button for a manual run
   push:                       # also runs whenever you upload new files to main
     branches: [main]
