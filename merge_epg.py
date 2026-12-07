@@ -34,17 +34,29 @@ import xml.etree.ElementTree as ET
 LOGOS_FILE = "logos_epg.xml"
 OUT_FILE = "epg.xml.gz"
 EPGSHARE = "https://epgshare01.online/epgshare01/epg_ripper_{}.xml.gz"
+# open-epg.com asks for at most one download per file per day, so these are kept in a
+# daily cache (CACHE_DIR, restored by the workflow) instead of being fetched every run
+OPENEPG = "https://www.open-epg.com/files/{}.xml.gz"
+CACHE_DIR = os.environ.get("CACHE_DIR", "")
+# filler some guides put on dead channels - not real listings
+DUMMY = re.compile(r"^\s*(channel no longer available|no information|no epg|to be announced|tba|"
+                   r"off air|sendepause|no programme information)\b", re.I)
 # (country, url) - checked in this order; the first guide that has a channel wins
 SUPPLEMENTS = [
     ("ie", EPGSHARE.format("IE1")),
     ("uk", "https://raw.githubusercontent.com/dp247/Freeview-EPG/master/epg.xml"),
     ("uk", EPGSHARE.format("UK1")),
+    ("uk", "https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/UK_guide.xml.gz"),
+    ("uk", "https://i.mjh.nz/PlutoTV/gb.xml.gz"),
+    ("uk", OPENEPG.format("unitedkingdom")),
     ("pl", EPGSHARE.format("PL1")),
     ("pl", "https://epg.ovh/pltv.xml"),
     ("au", "https://i.mjh.nz/au/Sydney/epg.xml"),
     ("au", EPGSHARE.format("AU1")),
+    ("au", OPENEPG.format("australia")),
     ("nz", "https://i.mjh.nz/nz/epg.xml"),
     ("nz", EPGSHARE.format("NZ1")),
+    ("nz", "https://i.mjh.nz/SkyGo/epg.xml.gz"),                 # Sky NZ
     ("us", EPGSHARE.format("US2")),
     ("us", EPGSHARE.format("US_SPORTS1")),
     ("us", EPGSHARE.format("US_LOCALS1")),       # local stations, matched by call sign
@@ -71,7 +83,14 @@ ALIASES = {"rtejr": ["rtekidsjr", "rtejunior"], "rtenews": ["rtenewsnow"],
            # AU: Fox Sports channel numbers -> names used by the public guides
            "foxsport501": ["foxcricket"], "foxsport502": ["foxleague"],
            "foxsport504": ["foxfooty"], "foxsport507": ["foxsportmore"],
-           "foxclassic": ["classics", "foxtelclassics"]}
+           "foxclassic": ["classics", "foxtelclassics"],
+           "abccomedykids": ["abckids", "abcfamily"], "abcme": ["abcentertains"],
+           "abcplus": ["abcfamily", "abctvplus"],
+           # PL
+           "polsatcrimeplusinvestigation": ["cipolsat"], "asta": ["tvasta"],
+           # UK Asian channels
+           "sab": ["sonysab"], "setmax": ["sonymax"], "sonyentertainment": ["sonytv", "sony"],
+           "starplus": ["utsavplus"], "stargold": ["utsavgold"], "starbharat": ["utsavbharat"]}
 DAYS_AHEAD = 4          # how much of the public guides to copy
 # provider listings that run out sooner than this are replaced from the public guides
 PROVIDER_MIN_HOURS = int(os.environ.get("PROVIDER_MIN_HOURS", "24"))
@@ -138,7 +157,8 @@ COUNTRY_OF = {"uk": "uk", "gb": "uk", "ie": "ie", "irl": "ie", "pl": "pl", "au":
 
 REGIONS = {"lon", "london", "scot", "scotland", "wal", "wales", "ni", "hd", "uhd", "sd",
            "fhd", "east", "west", "eng", "england", "us", "uk", "ie",
-           "sydney", "melbourne", "brisbane", "adelaide", "perth", "hobart", "darwin", "canberra"}
+           "sydney", "melbourne", "brisbane", "adelaide", "perth", "hobart", "darwin", "canberra",
+           "nsw", "vic", "qld", "tas", "act"}
 SUFFIX_COUNTRY = {"uk": "uk", "ie": "ie", "pl": "pl", "au": "au", "nz": "nz", "us": "us"}
 SPELLINGS = [  # (pattern, replacement) on the squashed name, so both sides spell alike
     (r"sports", "sport"), (r"skysp(?:ort)?", "skysport"), (r"mainev(?:ent)?s?", "mainevent"),
@@ -259,9 +279,19 @@ def fetch_guide(url):
             raise FileNotFoundError(path)
         raw = open(path, "rb").read()
     else:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=300) as r:
-            raw = r.read()
+        cached = (os.path.join(CACHE_DIR, re.sub(r"[^A-Za-z0-9.]+", "_", url))
+                  if CACHE_DIR and url.startswith(OPENEPG.split("{")[0]) else None)
+        if cached and os.path.exists(cached):
+            raw = open(cached, "rb").read()
+        else:
+            if cached is None and OPENEPG.split("{")[0] in url:
+                raise RuntimeError("no daily cache")     # never fetch open-epg every run
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                raw = r.read()
+            if cached:
+                os.makedirs(CACHE_DIR, exist_ok=True)
+                open(cached, "wb").write(raw)
     if raw[:2] == b"\x1f\x8b":
         return gzip.GzipFile(fileobj=io.BytesIO(raw))
     return io.BytesIO(raw)
@@ -315,7 +345,7 @@ def fill_from_public(missing, progs, hints=None):
                     el.clear()
                 elif el.tag == "programme":
                     ours = mapping.get(el.get("channel"))
-                    if ours and window_ok(el, now):
+                    if ours and window_ok(el, now) and not DUMMY.match(el.findtext("title") or ""):
                         for cid in ours:
                             el.set("channel", cid)
                             progs.write(prog_line(el))

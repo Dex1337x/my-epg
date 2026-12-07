@@ -16,8 +16,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Today's date (open-epg.com guides are downloaded once a day)
+        id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: openepg-cache
+          key: openepg-${{ steps.day.outputs.day }}
+
       - name: Build guide (provider listings + logos)
         env:
+          CACHE_DIR: openepg-cache
           IPTV_HOST: ${{ secrets.IPTV_HOST }}
           IPTV_USER: ${{ secrets.IPTV_USER }}
           IPTV_PASS: ${{ secrets.IPTV_PASS }}
