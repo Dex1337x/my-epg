@@ -65,6 +65,7 @@ ALIASES = {"rtejr": ["rtekidsjr", "rtejunior"], "rtenews": ["rtenewsnow"],
            # renamed / rebranded UK channels
            "watch": ["w"], "pick": ["skymix"], "h2": ["skyhistory2"], "history": ["skyhistory"],
            "cbsreality": ["cbsjustice"], "truetv": ["trutv"],
+           "investigationdiscovery": ["id"], "skydocumentary": ["skydocumentaries"],
            # NZ
            "maori": ["whakaatamaori", "maoritelevision"], "maoritv": ["whakaatamaori"],
            # AU: Fox Sports channel numbers -> names used by the public guides
@@ -183,9 +184,13 @@ def keys_of(name, cc=None):
     out = {k, *ALIASES.get(k, [])} if k else set()
     if "skycinema" in k:                         # 'Sky Movies Drama' is 'Sky Drama' in the guides
         out.add(k.replace("skycinema", "sky"))
+    if cc in ("uk", None) and re.match(r"itv(?!\d|be|x|plus|quiz|encore)", k):
+        out.add("itv1" + k[3:])                  # 'ITV Granada' is 'ITV1 Granada' in the guides
     if cc == "au":                               # 'FOX Comedy' / 'Movies Family' are Foxtel channels
         if k.startswith("fox") and not k.startswith("foxsport"):
-            out |= {k[3:], "foxtel" + k[3:]}
+            out.add("foxtel" + k[3:])
+            if len(k) >= 6:                      # 'foxcomedy' -> 'comedy', but not 'fox1' -> '1'
+                out.add(k[3:])
         if k.startswith("movies"):
             out.add("foxtel" + k)
     cs = callsign(name)
