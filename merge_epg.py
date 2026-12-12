@@ -34,6 +34,8 @@ import xml.etree.ElementTree as ET
 LOGOS_FILE = "logos_epg.xml"
 OUT_FILE = "epg.xml.gz"
 EPGSHARE = "https://epgshare01.online/epgshare01/epg_ripper_{}.xml.gz"
+EPGPW = "https://epg.pw/xmltv/epg_{}.xml.gz"           # epg.pw, updated daily
+MJH = "https://i.mjh.nz/{}.xml.gz"                     # i.mjh.nz (Foxtel, Pluto TV, Samsung TV Plus, Plex…)
 # open-epg.com asks for at most one download per file per day, so these are kept in a
 # daily cache (CACHE_DIR, restored by the workflow) instead of being fetched every run
 OPENEPG = "https://www.open-epg.com/files/{}.xml.gz"
@@ -62,6 +64,18 @@ SUPPLEMENTS = [
     ("us", EPGSHARE.format("US_LOCALS1")),       # local stations, matched by call sign
     ("us", EPGSHARE.format("FANDUEL1")),
     ("any", EPGSHARE.format("RAKUTEN1")),         # free channels in several countries
+    # More sources (checked after the ones above; a file that doesn't download is skipped)
+    ("ie", EPGPW.format("GB")),
+    ("uk", EPGPW.format("GB")),
+    ("uk", MJH.format("SamsungTVPlus/gb")), ("uk", MJH.format("Plex/gb")),
+    ("au", MJH.format("Foxtel/epg")), ("au", MJH.format("Binge/epg")), ("au", MJH.format("Kayo/epg")),
+    ("au", EPGPW.format("AU")), ("au", MJH.format("au/all/epg")), ("au", MJH.format("SamsungTVPlus/au")),
+    ("au", MJH.format("PlutoTV/au")), ("au", "https://raw.githubusercontent.com/globetvapp/epg/main/Australia/australia1.xml"),
+    ("nz", EPGPW.format("NZ")), ("nz", MJH.format("nzau/epg")),
+    ("us", EPGPW.format("US")), ("us", "https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/US_guide.xml.gz"),
+    ("us", MJH.format("PlutoTV/us")), ("us", MJH.format("SamsungTVPlus/us")), ("us", MJH.format("Plex/us")),
+    ("us", MJH.format("Roku/all")), ("us", MJH.format("PBS/all")),
+    ("any", MJH.format("world/epg")),
 ]
 # The rest of the world (epgshare01, one file or more per country). These are strict: a country's guide is
 # downloaded only when the provider has channels marked with that country ("DE:", "|FR|", "[IT]", ".es"),
@@ -82,7 +96,41 @@ WORLD = {
     "ca": ["CA2"], "mx": ["MX1"], "br": ["BR1", "BR2"], "ar": ["AR1"], "cl": ["CL1"], "co": ["CO1"], "pe": ["PE1"],
     "ec": ["EC1"], "uy": ["UY1"], "cr": ["CR1"], "pa": ["PA1"], "do": ["DO1"], "jm": ["JM1"],
 }
+# Beside epgshare01: epg.pw, Pluto TV / Samsung TV Plus (i.mjh.nz) and open-epg.com, where they have the country.
+MORE = {
+    "de": [EPGPW.format("DE"), MJH.format("PlutoTV/de"), MJH.format("SamsungTVPlus/de"), OPENEPG.format("germany")],
+    "at": [MJH.format("PlutoTV/at"), MJH.format("SamsungTVPlus/at"), OPENEPG.format("austria")],
+    "ch": [MJH.format("PlutoTV/ch"), MJH.format("SamsungTVPlus/ch"), OPENEPG.format("switzerland")],
+    "fr": [EPGPW.format("FR"), MJH.format("PlutoTV/fr"), MJH.format("SamsungTVPlus/fr"), OPENEPG.format("france")],
+    "be": [OPENEPG.format("belgium")], "nl": [OPENEPG.format("netherlands")],
+    "es": [MJH.format("PlutoTV/es"), MJH.format("SamsungTVPlus/es"), OPENEPG.format("spain")],
+    "pt": [OPENEPG.format("portugal")],
+    "it": [MJH.format("PlutoTV/it"), MJH.format("SamsungTVPlus/it"), OPENEPG.format("italy")],
+    "gr": [OPENEPG.format("greece")], "tr": [OPENEPG.format("turkey")],
+    "se": [MJH.format("PlutoTV/se"), MJH.format("SamsungTVPlus/se"), OPENEPG.format("sweden")],
+    "no": [MJH.format("PlutoTV/no"), MJH.format("SamsungTVPlus/no"), OPENEPG.format("norway")],
+    "dk": [MJH.format("PlutoTV/dk"), MJH.format("SamsungTVPlus/dk"), OPENEPG.format("denmark")],
+    "fi": [MJH.format("PlutoTV/fi"), MJH.format("SamsungTVPlus/fi"), OPENEPG.format("finland")],
+    "cz": [OPENEPG.format("czechrepublic")], "sk": [OPENEPG.format("slovakia")], "hu": [OPENEPG.format("hungary")],
+    "ro": [OPENEPG.format("romania")], "bg": [OPENEPG.format("bulgaria")], "hr": [OPENEPG.format("croatia")],
+    "rs": [OPENEPG.format("serbia")], "ba": [OPENEPG.format("bosnia")], "al": [OPENEPG.format("albania")],
+    "ua": [OPENEPG.format("ukraine")], "lt": [OPENEPG.format("lithuania")], "lv": [OPENEPG.format("latvia")],
+    "arab": [OPENEPG.format("arab")], "il": [OPENEPG.format("israel")],
+    "za": [EPGPW.format("ZA"), OPENEPG.format("southafrica")],
+    "in": [EPGPW.format("IN"), MJH.format("SamsungTVPlus/in"), OPENEPG.format("india")],
+    "jp": [EPGPW.format("JP")], "kr": [MJH.format("SamsungTVPlus/kr")], "hk": [EPGPW.format("HK")],
+    "sg": [EPGPW.format("SG")], "my": [EPGPW.format("MY")], "ph": [EPGPW.format("PH")],
+    "vn": [EPGPW.format("VN")], "id": [EPGPW.format("ID")],
+    "tw": [EPGPW.format("TW")], "cn": [EPGPW.format("CN")], "ru": [EPGPW.format("RU"), EPGSHARE.format("viva-russia.ru")],
+    "ca": [EPGPW.format("CA"), MJH.format("PlutoTV/ca"), MJH.format("SamsungTVPlus/ca"), OPENEPG.format("canada")],
+    "mx": [MJH.format("PlutoTV/mx"), "https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/Latino_guide.xml.gz", OPENEPG.format("mexico")],
+    "br": [EPGPW.format("BR"), MJH.format("PlutoTV/br"), MJH.format("SamsungTVPlus/br"), OPENEPG.format("brazil")],
+    "ar": [MJH.format("PlutoTV/ar"), OPENEPG.format("argentina")], "cl": [MJH.format("PlutoTV/cl"), OPENEPG.format("chile")],
+    "co": [MJH.format("PlutoTV/co"), OPENEPG.format("colombia")], "pe": [MJH.format("PlutoTV/pe"), OPENEPG.format("peru")],
+}
+WORLD.setdefault("tw", []); WORLD.setdefault("cn", []); WORLD.setdefault("ru", [])
 SUPPLEMENTS += [(cc, EPGSHARE.format(f)) for cc, files in WORLD.items() for f in files]
+SUPPLEMENTS += [(cc, url) for cc, urls in MORE.items() for url in urls]
 # Channels still without listings get placeholder blocks showing the channel name
 # (event channels with a title and time in their name get that event).
 PLACEHOLDERS = os.environ.get("PLACEHOLDERS", "1") != "0"
@@ -171,7 +219,7 @@ def load_logos():
 PREFIX = re.compile(r"^\s*[\[(|]?\s*(UK|GB|IE|IRL|PL|AU|AUS|NZ|US|USA|PAC|"
                     r"DE|GER|AT|AUT|CH|SUI|FR|FRA|BE|NL|LU|ES|ESP|PT|POR|IT|ITA|MT|GR|CY|TR|TUR|SE|SWE|NO|NOR|DK|"
                     r"DEN|FI|FIN|CZ|SK|HU|RO|BG|HR|RS|EXYU|BA|AL|ALB|UA|LT|LV|AR|ARAB|ARABIC|IL|ZA|NG|KE|AFR|"
-                    r"IN|IND|JP|KR|HK|SG|MY|PH|TH|VN|ID|KZ|CA|CAN|MX|MEX|BR|BRA|ARG|CL|CO|PE|EC|UY|CR|PA|DO|JM|LAT|LATAM)"
+                    r"IN|IND|JP|KR|HK|SG|MY|PH|TH|VN|ID|KZ|TW|CN|RU|RUS|CA|CAN|MX|MEX|BR|BRA|ARG|CL|CO|PE|EC|UY|CR|PA|DO|JM|LAT|LATAM)"
                     r"\s*[\])|:\-]+\s*", re.I)
 QUALITY = re.compile(r"\b(FHD|UHD|HD|SD|4K|HEVC|H\.?265|1080P?|720P?|P50|RAW|VIP|HDR)\b", re.I)
 NUMS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
@@ -182,12 +230,12 @@ COUNTRY_OF = {"uk": "uk", "gb": "uk", "ie": "ie", "irl": "ie", "pl": "pl", "au":
               "tur": "tr", "swe": "se", "nor": "no", "den": "dk", "fin": "fi", "exyu": "rs", "alb": "al",
               # in IPTV lists "AR:" is Arabic; Argentina is "ARG"
               "ar": "arab", "arab": "arab", "arabic": "arab", "arg": "ar", "afr": "za",
-              "ind": "in", "can": "ca", "mex": "mx", "bra": "br"}
+              "ind": "in", "can": "ca", "mex": "mx", "bra": "br", "rus": "ru", "lat": "mx", "latam": "mx"}
 COUNTRY_OF.update({cc: cc for cc in ["de", "at", "ch", "fr", "be", "nl", "lu", "es", "pt", "it", "mt", "gr", "cy",
                                      "tr", "se", "no", "dk", "fi", "cz", "sk", "hu", "ro", "bg", "hr", "rs", "ba",
                                      "al", "ua", "lt", "lv", "il", "za", "ng", "ke", "in", "jp", "kr", "hk", "sg",
                                      "my", "ph", "th", "vn", "id", "kz", "ca", "mx", "br", "cl", "co", "pe", "ec",
-                                     "uy", "cr", "pa", "do", "jm"]})
+                                     "uy", "cr", "pa", "do", "jm", "tw", "cn", "ru"]})
 
 
 REGIONS = {"lon", "london", "scot", "scotland", "wal", "wales", "ni", "hd", "uhd", "sd",
