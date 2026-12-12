@@ -156,7 +156,23 @@ ALIASES = {"rtejr": ["rtekidsjr", "rtejunior"], "rtenews": ["rtenewsnow"],
            "polsatcrimeplusinvestigation": ["cipolsat"], "asta": ["tvasta"],
            # UK Asian channels
            "sab": ["sonysab"], "setmax": ["sonymax"], "sonyentertainment": ["sonytv", "sony"],
-           "starplus": ["utsavplus"], "stargold": ["utsavgold"], "starbharat": ["utsavbharat"]}
+           "starplus": ["utsavplus"], "stargold": ["utsavgold"], "starbharat": ["utsavbharat"],
+           # UK channels renamed or listed under another name
+           "horror": ["legend", "horrorchannel"], "horrorplus1": ["legendplus1"], "horrorchannelplus1": ["legendplus1"],
+           "spike": ["5action", "5spike"], "living": ["skywitness"], "livingplus1": ["skywitnessplus1"],
+           "tcm": ["tcmmovies"], "tcmmoviesplus1": ["tcmplus1", "tcmmovies1"], "skyweather": ["skynewsweather"],
+           "skymoviesshowcase": ["skycinemashowcase", "skycinemapremiere"], "skycinemashowcase": ["skycinemapremiere"],
+           "skycinemaanimation": ["skycinemaanimation", "skycinemafamily"], "skyreplay": ["skyreplay"],
+           "citv": ["itvxkids", "citv"], "itvxkids": ["citv"], "itvsigned": ["itv1signed"], "eurosport2": ["eurosport2uk"],
+           "amc": ["amcuk", "amcbybt"], "fox": ["foxnews"], "e": ["eentertainment", "e!"], "paramountnetwork": ["paramount"],
+           "realives": ["reallives"], "hgtv": ["hgtvuk"], "travel": ["travelchanneluk"], "lifetime": ["lifetimeuk"],
+           "keepitcountry": ["keepitcountrytv"], "londonlive": ["londonlivetv"], "insight": ["insighttv"],
+           "lovenature": ["lovenature4k", "lovenatureuk"], "starjalsha": ["starjalshauk"],
+           # AU
+           "7news": ["7newsnational", "seven news"], "skynewsextra1": ["skynewsextra"], "foxdocs": ["foxteldocs", "discovery"],
+           "cartoonnetwork": ["cartoonnetworkaustralia", "cartoonnetworkau"], "sbsworldwatch": ["sbsworldwatch", "sbsworld"],
+           # NZ
+           "hbo": ["hbonz", "skyhbo"], "skysportselect": ["skysportselect", "skysport9"]}
 DAYS_AHEAD = 4          # how much of the public guides to copy
 # provider listings that run out sooner than this are replaced from the public guides
 PROVIDER_MIN_HOURS = int(os.environ.get("PROVIDER_MIN_HOURS", "24"))
@@ -247,6 +263,12 @@ SPELLINGS = [  # (pattern, replacement) on the squashed name, so both sides spel
     (r"sports", "sport"), (r"skysp(?:ort)?", "skysport"), (r"mainev(?:ent)?s?", "mainevent"),
     (r"fball", "football"), (r"premierleague", "pl"), (r"skymovies", "skycinema"),
     (r"^uand", ""), (r"^u(?=(dave|gold|alibi|drama|yesterday|eden|w)$)", ""),
+    # 'ITVX ITV 1' / 'ITVX CITV' are ITV1 / CITV
+    (r"^itvx(?=itv|citv)", ""),
+    # 'BBC One 1 HDR 4K' (a 4K copy) is BBC One
+    (r"^bbc1\d$", "bbc1"),
+    # 'Cartoon Network Australia', 'HBO NZ' as the provider writes them
+    (r"(.{4,})(australia|newzealand)$", r"\1"),
 ]
 CALLSIGN = re.compile(r"(?:\(|\b)([KW][A-Z]{2,3})(?:-?(?:DT|TV|LD|CD)(\d?))?(?:\)|\s+TV\b|\s*$|-|\.)")
 
