@@ -63,6 +63,26 @@ SUPPLEMENTS = [
     ("us", EPGSHARE.format("FANDUEL1")),
     ("any", EPGSHARE.format("RAKUTEN1")),         # free channels in several countries
 ]
+# The rest of the world (epgshare01, one file or more per country). These are strict: a country's guide is
+# downloaded only when the provider has channels marked with that country ("DE:", "|FR|", "[IT]", ".es"),
+# and only those channels are filled from it.
+WORLD = {
+    # Europe
+    "de": ["DE1"], "at": ["AT1"], "ch": ["CH1"], "fr": ["FR1"], "be": ["BE2"], "nl": ["NL1"], "lu": ["LU1"],
+    "es": ["ES1"], "pt": ["PT1"], "it": ["IT1"], "mt": ["MT1"], "gr": ["GR1"], "cy": ["CY1"], "tr": ["TR1", "TR3"],
+    "se": ["SE1"], "no": ["NO1"], "dk": ["DK1"], "fi": ["FI1"], "cz": ["CZ1"], "sk": ["SK1"], "hu": ["HU1"],
+    "ro": ["RO1", "RO2"], "bg": ["BG1"], "hr": ["HR1"], "rs": ["RS1"], "ba": ["BA1"], "al": ["AL1"], "ua": ["UA1"],
+    "lt": ["LT1"], "lv": ["LV1"],
+    # Middle East and Africa
+    "arab": ["AE1", "SA2", "ALJAZEERA1"], "il": ["IL1"], "za": ["ZA1"], "ng": ["NG1"], "ke": ["KE1"],
+    # Asia
+    "in": ["IN1", "IN2", "IN4"], "jp": ["JP1", "JP2"], "kr": ["KR1"], "hk": ["HK1"], "sg": ["SG1"], "my": ["MY1"],
+    "ph": ["PH2"], "th": ["TH1"], "vn": ["VN1"], "id": ["ID1"], "kz": ["KZ1"],
+    # Americas
+    "ca": ["CA2"], "mx": ["MX1"], "br": ["BR1", "BR2"], "ar": ["AR1"], "cl": ["CL1"], "co": ["CO1"], "pe": ["PE1"],
+    "ec": ["EC1"], "uy": ["UY1"], "cr": ["CR1"], "pa": ["PA1"], "do": ["DO1"], "jm": ["JM1"],
+}
+SUPPLEMENTS += [(cc, EPGSHARE.format(f)) for cc, files in WORLD.items() for f in files]
 # Channels still without listings get placeholder blocks showing the channel name
 # (event channels with a title and time in their name get that event).
 PLACEHOLDERS = os.environ.get("PLACEHOLDERS", "1") != "0"
@@ -147,12 +167,27 @@ def load_logos():
     return by_id, by_name, entries
 
 
-PREFIX = re.compile(r"^\s*[\[(|]?\s*(UK|GB|IE|IRL|PL|AU|AUS|NZ|US|USA|PAC)\s*[\])|:\-]+\s*", re.I)
+# Country tags in front of provider channel names ("UK: ", "|PL| ", "[DE] ", "FR - ")
+PREFIX = re.compile(r"^\s*[\[(|]?\s*(UK|GB|IE|IRL|PL|AU|AUS|NZ|US|USA|PAC|"
+                    r"DE|GER|AT|AUT|CH|SUI|FR|FRA|BE|NL|LU|ES|ESP|PT|POR|IT|ITA|MT|GR|CY|TR|TUR|SE|SWE|NO|NOR|DK|"
+                    r"DEN|FI|FIN|CZ|SK|HU|RO|BG|HR|RS|EXYU|BA|AL|ALB|UA|LT|LV|AR|ARAB|ARABIC|IL|ZA|NG|KE|AFR|"
+                    r"IN|IND|JP|KR|HK|SG|MY|PH|TH|VN|ID|KZ|CA|CAN|MX|MEX|BR|BRA|ARG|CL|CO|PE|EC|UY|CR|PA|DO|JM|LAT|LATAM)"
+                    r"\s*[\])|:\-]+\s*", re.I)
 QUALITY = re.compile(r"\b(FHD|UHD|HD|SD|4K|HEVC|H\.?265|1080P?|720P?|P50|RAW|VIP|HDR)\b", re.I)
 NUMS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
         "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
 COUNTRY_OF = {"uk": "uk", "gb": "uk", "ie": "ie", "irl": "ie", "pl": "pl", "au": "au",
-              "aus": "au", "nz": "nz", "us": "us", "usa": "us"}
+              "aus": "au", "nz": "nz", "us": "us", "usa": "us",
+              "ger": "de", "aut": "at", "sui": "ch", "fra": "fr", "esp": "es", "por": "pt", "ita": "it",
+              "tur": "tr", "swe": "se", "nor": "no", "den": "dk", "fin": "fi", "exyu": "rs", "alb": "al",
+              # in IPTV lists "AR:" is Arabic; Argentina is "ARG"
+              "ar": "arab", "arab": "arab", "arabic": "arab", "arg": "ar", "afr": "za",
+              "ind": "in", "can": "ca", "mex": "mx", "bra": "br"}
+COUNTRY_OF.update({cc: cc for cc in ["de", "at", "ch", "fr", "be", "nl", "lu", "es", "pt", "it", "mt", "gr", "cy",
+                                     "tr", "se", "no", "dk", "fi", "cz", "sk", "hu", "ro", "bg", "hr", "rs", "ba",
+                                     "al", "ua", "lt", "lv", "il", "za", "ng", "ke", "in", "jp", "kr", "hk", "sg",
+                                     "my", "ph", "th", "vn", "id", "kz", "ca", "mx", "br", "cl", "co", "pe", "ec",
+                                     "uy", "cr", "pa", "do", "jm"]})
 
 
 REGIONS = {"lon", "london", "scot", "scotland", "wal", "wales", "ni", "hd", "uhd", "sd",
@@ -160,6 +195,8 @@ REGIONS = {"lon", "london", "scot", "scotland", "wal", "wales", "ni", "hd", "uhd
            "sydney", "melbourne", "brisbane", "adelaide", "perth", "hobart", "darwin", "canberra",
            "nsw", "vic", "qld", "tas", "act"}
 SUFFIX_COUNTRY = {"uk": "uk", "ie": "ie", "pl": "pl", "au": "au", "nz": "nz", "us": "us"}
+# channel ids ending ".de", ".fr"… (the world list; ".ar" in ids is Argentina)
+SUFFIX_COUNTRY.update({cc: cc for cc in WORLD if len(cc) == 2})
 SPELLINGS = [  # (pattern, replacement) on the squashed name, so both sides spell alike
     (r"sports", "sport"), (r"skysp(?:ort)?", "skysport"), (r"mainev(?:ent)?s?", "mainevent"),
     (r"fball", "football"), (r"premierleague", "pl"), (r"skymovies", "skycinema"),
@@ -316,6 +353,7 @@ def fill_from_public(missing, progs, hints=None):
     filled, now = set(), datetime.now(timezone.utc)
     for country, url in SUPPLEMENTS:
         ok = ({c for c, _ in want} if country == "any"
+              else {country} if country in WORLD
               else NEIGHBOURS.get(country, {country}) | {None})
         todo = {k: ids - filled for k, ids in want.items() if k[0] in ok and ids - filled}
         if not todo:
