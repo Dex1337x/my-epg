@@ -135,6 +135,8 @@ PLACEHOLDERS = os.environ.get("PLACEHOLDERS", "1") != "0"
 BLOCK_HOURS = 3
 # a guide for one country may also fill its neighbour's channels
 NEIGHBOURS = {"uk": {"uk", "ie"}, "ie": {"ie", "uk"}, "au": {"au", "nz"}, "nz": {"nz", "au"}}
+# ex-Yugoslav channels (CineStar, Sport Klub, Arena, Nova, HRT, RTS, BHT…) are shared across the region
+NEIGHBOURS.update({cc: {"hr", "rs", "ba"} for cc in ("hr", "rs", "ba")})
 # your provider's name -> how public guides call the same channel
 ALIASES = {"rtejr": ["rtekidsjr", "rtejunior"], "rtenews": ["rtenewsnow"],
            "tv3ir": ["virginmedia1"], "tv3": ["virginmedia1"], "3e": ["virginmedia2"],
@@ -421,7 +423,7 @@ def fill_from_public(missing, progs, hints=None):
     filled, now = set(), datetime.now(timezone.utc)
     for country, url in SUPPLEMENTS:
         ok = ({c for c, _ in want} if country == "any"
-              else {country} if country in WORLD
+              else NEIGHBOURS.get(country, {country}) if country in WORLD
               else NEIGHBOURS.get(country, {country}) | {None})
         todo = {k: ids - filled for k, ids in want.items() if k[0] in ok and ids - filled}
         if not todo:
