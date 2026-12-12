@@ -234,7 +234,7 @@ def load_logos():
 # Country tags in front of provider channel names ("UK: ", "|PL| ", "[DE] ", "FR - ")
 PREFIX = re.compile(r"^\s*[\[(|]?\s*(UK|GB|IE|IRL|PL|AU|AUS|NZ|US|USA|PAC|"
                     r"DE|GER|AT|AUT|CH|SUI|FR|FRA|BE|NL|LU|ES|ESP|PT|POR|IT|ITA|MT|GR|CY|TR|TUR|SE|SWE|NO|NOR|DK|"
-                    r"DEN|FI|FIN|CZ|SK|HU|RO|BG|HR|RS|EXYU|BA|AL|ALB|UA|LT|LV|AR|ARAB|ARABIC|IL|ZA|NG|KE|AFR|"
+                    r"DEN|FI|FIN|CZ|SK|HU|RO|BG|HR|CRO|RS|SRB|EXYU|BA|BH|BIH|MNE|CG|SLO|SI|MK|AL|ALB|UA|LT|LV|AR|ARAB|ARABIC|IL|ZA|NG|KE|AFR|"
                     r"IN|IND|JP|KR|HK|SG|MY|PH|TH|VN|ID|KZ|TW|CN|RU|RUS|CA|CAN|MX|MEX|BR|BRA|ARG|CL|CO|PE|EC|UY|CR|PA|DO|JM|LAT|LATAM)"
                     r"\s*[\])|:\-]+\s*", re.I)
 QUALITY = re.compile(r"\b(FHD|UHD|HD|SD|4K|HEVC|H\.?265|1080P?|720P?|P50|RAW|VIP|HDR)\b", re.I)
@@ -243,7 +243,8 @@ NUMS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "
 COUNTRY_OF = {"uk": "uk", "gb": "uk", "ie": "ie", "irl": "ie", "pl": "pl", "au": "au",
               "aus": "au", "nz": "nz", "us": "us", "usa": "us",
               "ger": "de", "aut": "at", "sui": "ch", "fra": "fr", "esp": "es", "por": "pt", "ita": "it",
-              "tur": "tr", "swe": "se", "nor": "no", "den": "dk", "fin": "fi", "exyu": "rs", "alb": "al",
+              "tur": "tr", "swe": "se", "nor": "no", "den": "dk", "fin": "fi", "exyu": "rs", "cro": "hr", "srb": "rs", "bh": "ba", "bih": "ba",
+              "mne": "rs", "cg": "rs", "slo": "hr", "si": "hr", "mk": "rs", "alb": "al",
               # in IPTV lists "AR:" is Arabic; Argentina is "ARG"
               "ar": "arab", "arab": "arab", "arabic": "arab", "arg": "ar", "afr": "za",
               "ind": "in", "can": "ca", "mex": "mx", "bra": "br", "rus": "ru", "lat": "mx", "latam": "mx"}
